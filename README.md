@@ -52,7 +52,9 @@ One shared rules file, `config/agent/AGENTS.md`, is installed as
 Editing the shared file updates both agents. The observation log is shared too:
 `~/.local/state/agent-rules/AGENTS-observations.md`. `/review-global-rules`
 reviews it and proposes global rule updates only after collecting sufficient
-user-provided evidence.
+user-provided evidence. `install.sh` moves an existing log from the old
+OpenCode-only path, `~/.local/state/opencode/AGENTS-observations.md`, to the
+shared path.
 
 The review command is installed as a thin tool-specific adapter in
 `~/.config/opencode/command/review-global-rules.md` and

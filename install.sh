@@ -158,8 +158,26 @@ mkdir -p "$HOME/.config"
 # Shared agent rules and observation log, used by both OpenCode and Pi.
 AGENT_RULES_SHARE_DIR="$HOME/.local/share/agent-rules"
 AGENT_RULES_STATE_DIR="$HOME/.local/state/agent-rules"
+AGENT_OBSERVATIONS="$AGENT_RULES_STATE_DIR/AGENTS-observations.md"
 mkdir -p "$AGENT_RULES_SHARE_DIR" "$AGENT_RULES_STATE_DIR"
-touch "$AGENT_RULES_STATE_DIR/AGENTS-observations.md"
+
+# Migrate the pre-shared OpenCode-only observation log so existing evidence is
+# not stranded at the old path. A symlinked legacy path is left alone because it
+# already points at the live log.
+LEGACY_OBSERVATIONS="$HOME/.local/state/opencode/AGENTS-observations.md"
+if [ -s "$LEGACY_OBSERVATIONS" ] && [ ! -L "$LEGACY_OBSERVATIONS" ]; then
+    if [ ! -s "$AGENT_OBSERVATIONS" ]; then
+        mv "$LEGACY_OBSERVATIONS" "$AGENT_OBSERVATIONS"
+        echo "  move  $LEGACY_OBSERVATIONS → $AGENT_OBSERVATIONS"
+        # Drop the old state directory if the move left it empty. It also holds
+        # OpenCode session state, so a non-empty directory stays.
+        rmdir "$(dirname "$LEGACY_OBSERVATIONS")" 2>/dev/null || true
+    else
+        echo "  WARN  $LEGACY_OBSERVATIONS and $AGENT_OBSERVATIONS both have" \
+            "entries; merge them manually." >&2
+    fi
+fi
+touch "$AGENT_OBSERVATIONS"
 
 # Pi's agent directory defaults to ~/.pi/agent and can be overridden.
 PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
