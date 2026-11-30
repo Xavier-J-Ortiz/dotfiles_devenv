@@ -119,7 +119,7 @@
 - Work the topic the user named as the priority. Do not front-load
   de-prioritized work.
 - For multi-session local work, keep a handoff or status document in the
-  workspace so a fresh OpenCode session can continue without relying on chat
+  workspace so a fresh agent session can continue without relying on chat
   history.
 - Create durable ticket worktrees inside the ticket's working folder, not under
   `~/`.
@@ -165,7 +165,7 @@
 
 ## Observation log
 
-- Location: `~/.local/state/opencode/AGENTS-observations.md` (local state, never
+- Location: `~/.local/state/agent-rules/AGENTS-observations.md` (local state, never
   committed or synced).
 - Record only explicit user instructions or corrections of your behavior. Never
   record model inference or user acceptance of your output.
