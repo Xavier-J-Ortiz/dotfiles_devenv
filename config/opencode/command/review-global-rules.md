@@ -1,10 +1,10 @@
 ---
-description: Review local OpenCode rule observations and propose global rule updates.
+description: Review local agent rule observations and propose global rule updates.
 agent: build
 ---
 
-Review `~/.local/state/opencode/AGENTS-observations.md` against the global
-rules at `~/.config/opencode/AGENTS.md`.
+Review `~/.local/state/agent-rules/AGENTS-observations.md` against the global
+rules at `~/.local/share/agent-rules/AGENTS.md`.
 
 - If the observation log does not exist or has no entries, report that and
   stop.

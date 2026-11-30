@@ -38,15 +38,26 @@ The script is safe to re-run. On each run it:
 | Linters         | golangci-lint, ruff, luacheck, vale, shellcheck, codespell, markdownlint-cli2     |
 | Formatters      | gofumpt, goimports, stylua, shfmt, prettier                                       |
 | Prose linting   | Vale (write-good ruleset + shared Neovim spell vocabulary)                        |
-| AI              | opencode.nvim, global rules, and `/review-global-rules`                           |
+| AI              | opencode.nvim, OpenCode and Pi global rules, and `/review-global-rules`            |
 
-## OpenCode rules
+## OpenCode and Pi rules
 
-`config/opencode/AGENTS.md` is symlinked to `~/.config/opencode/AGENTS.md` and
-applies global agent rules to all OpenCode sessions.
-`/review-global-rules` reviews local, untracked observations at
-`~/.local/state/opencode/AGENTS-observations.md` and proposes global rule
-updates only after collecting sufficient user-provided evidence.
+One shared rules file, `config/agent/AGENTS.md`, is installed as
+`~/.local/share/agent-rules/AGENTS.md` and symlinked from both tools:
+
+- OpenCode: `~/.config/opencode/AGENTS.md`
+- Pi: `~/.pi/agent/AGENTS.md` (or `$PI_CODING_AGENT_DIR/AGENTS.md` when that
+  variable is set)
+
+Editing the shared file updates both agents. The observation log is shared too:
+`~/.local/state/agent-rules/AGENTS-observations.md`. `/review-global-rules`
+reviews it and proposes global rule updates only after collecting sufficient
+user-provided evidence.
+
+The review command is installed as a thin tool-specific adapter in
+`~/.config/opencode/command/review-global-rules.md` and
+`~/.pi/agent/prompts/review-global-rules.md`. The bodies are identical except
+for the OpenCode `agent: build` frontmatter, which Pi does not support.
 
 ## Spell vocabulary (Vale + Neovim)
 

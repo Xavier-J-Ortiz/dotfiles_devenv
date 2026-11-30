@@ -154,8 +154,16 @@ sudo localectl set-locale LANG=en_US.UTF-8 2>/dev/null || true
 echo "==> Creating symlinks..."
 
 mkdir -p "$HOME/.config"
-mkdir -p "$HOME/.local/state/opencode"
-touch "$HOME/.local/state/opencode/AGENTS-observations.md"
+
+# Shared agent rules and observation log, used by both OpenCode and Pi.
+AGENT_RULES_SHARE_DIR="$HOME/.local/share/agent-rules"
+AGENT_RULES_STATE_DIR="$HOME/.local/state/agent-rules"
+mkdir -p "$AGENT_RULES_SHARE_DIR" "$AGENT_RULES_STATE_DIR"
+touch "$AGENT_RULES_STATE_DIR/AGENTS-observations.md"
+
+# Pi's agent directory defaults to ~/.pi/agent and can be overridden.
+PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+mkdir -p "$PI_AGENT_DIR/prompts"
 
 link "$REPO_DIR/vimrc"                 "$HOME/.vimrc"
 link "$REPO_DIR/tmux.conf"             "$HOME/.tmux.conf"
@@ -167,10 +175,19 @@ link "$REPO_DIR/config/kitty"          "$HOME/.config/kitty"     y
 link "$REPO_DIR/config/wezterm"        "$HOME/.config/wezterm"   y
 link "$REPO_DIR/config/vale"           "$HOME/.config/vale"      y
 link "$REPO_DIR/config/starship.toml"  "$HOME/.config/starship.toml"
-link "$REPO_DIR/config/opencode/AGENTS.md" \
+# Shared global rules: both tools point at one canonical file.
+link "$REPO_DIR/config/agent/AGENTS.md" \
+    "$AGENT_RULES_SHARE_DIR/AGENTS.md"
+link "$AGENT_RULES_SHARE_DIR/AGENTS.md" \
     "$HOME/.config/opencode/AGENTS.md"
+link "$AGENT_RULES_SHARE_DIR/AGENTS.md" \
+    "$PI_AGENT_DIR/AGENTS.md"
+
+# Tool-specific command adapters. The bodies match except for frontmatter.
 link "$REPO_DIR/config/opencode/command/review-global-rules.md" \
     "$HOME/.config/opencode/command/review-global-rules.md"
+link "$REPO_DIR/config/pi/prompts/review-global-rules.md" \
+    "$PI_AGENT_DIR/prompts/review-global-rules.md"
 
 # Vale ↔ Neovim shared spell vocabulary.
 # The spell file is gitignored (per-machine vocab); create it if absent so
