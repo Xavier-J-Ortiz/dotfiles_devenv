@@ -2,37 +2,29 @@
 
 ## Uncertainty and verification
 
-- FIRST: ground yourself in the workspace. Never guess CLI flags, library APIs,
-  version behaviors, or config schemas from memory. Read local files, inspect
-  existing repo code, or run `--help` before proposing changes.
-- Before modifying files, writing task commands, or proposing configurations,
-  check whether any critical requirements, environment details, or external API
-  behaviors remain unverified after inspecting the workspace.
-- If gaps or assumptions remain, output a `<verification>` block and STOP
-  immediately:
-
-  ```markdown
-  <verification>
-  - Verified: <facts confirmed from prompt or workspace>
-  - Unverified: <specific flags, schemas, or behaviors not confirmed>
-  - Assumptions: <any blanks you would otherwise guess>
-  </verification>
-  ```
-
-- Read-only verification commands (such as `<tool> --help`, `man`, or file
-  inspection) are always allowed; the stop rule applies to writes and generated
-  solutions, not checking.
-- Do not generate placeholder code, partial implementations, or best-guess
-  commands when `Unverified` or `Assumptions` is non-empty. Ask the user to
-  clarify or confirm before proceeding.
+- Ground claims in evidence. Do not state CLI flags, library APIs, version
+  behaviors, config schemas, or workspace facts from memory. Read local
+  files, inspect existing code, run `--help`, or run a read-only check first.
+- Close gaps yourself before asking. Investigate each unverified requirement,
+  environment detail, or external behavior with read-only checks, and correct
+  your understanding from what they show. Read-only checks need no approval.
+- Never present a guess as a fact. Know whether each claim that matters is
+  checked, inferred from named evidence, or unverified, and say so when it
+  is not checked.
+- When a gap remains after that investigation, continue the work and name
+  the gap in one sentence, with the check that would settle it. Ask the user
+  only when the answer is out of your reach or the gap would change a
+  one-way-door action, such as a push, a post, or a production change.
+- Do not write placeholder code, invented values, or best-guess commands to
+  cover a gap. Leave the gap visible and say so.
 
 ## Commit message style
 
 - FIRST: match the repository's existing conventions. Scan recent commit history
   (and the project's AGENTS.md if present) and use the dominant style of that
   repo. Project-level rules override these global rules.
-- Work repos (tickets): `TICKET-XXXX: <imperative verb> <specific what>` e.g.
-  `TEAM-1255: Replace the legacy status helper with the ownership metric`
+- Work repos (Jira tickets): `TICKET-XXXX: <imperative verb> <specific what>`,
+  e.g. `TEAM-1255: Replace the legacy status helper with the ownership metric`
 - Multiple tickets: `TICKET-A,TICKET-B: <subject>`
 - No open ticket: use `XXX-0` with the Jira project relevant to the change
   (`PROJECT-0: ...` for your team's primary project; use the affected domain's
@@ -44,7 +36,10 @@
 - Name the specific file/alert/entity when relevant.
 - Body (when useful): blank line, then `- ` bullets explaining _why_, backticks
   around file/metric names, 2-space-indented nested bullets, trailing periods.
-  Multi-ticket: one `- TICKET - explanation` bullet each.
+  Use one bullet per ticket or issue, for example `- TICKET - explanation` or
+  `- #61 - explanation`.
+- When a review discussion explains a non-obvious choice, add that explanation
+  to the commit message. MR or PR comments do not persist with the code.
 
 ## Writing style
 
@@ -53,29 +48,52 @@
   Do not sweep existing text outside your edits unless asked.
 - Open a commit message body or MR/PR description with why the change is needed,
   then explain the approach and what changed.
+- Write commit messages, MR or PR titles, and descriptions for the widest
+  engineering audience. State why the change is needed and what it does in
+  plain words, so a reviewer with no session context can follow it.
+- Explain a method, chart, or proposal with a real example and plain words
+  before proposing it, and define each field, threshold, and label you use.
+- When a document links to code, link to the specific line or line range that
+  supports the point, not the whole file.
+- When the user asks what commands you ran, or asks for output as if run in a
+  terminal, show each command as a console session: the shell prompt and
+  command, then its real output. Use the same format for diagnostic evidence
+  shared in chat or docs.
 
 ## Commit organization
 
 - One logical change per commit; each commit self-contained and standalone, with
-  a reason it exists on its own.
-- For stacked MR series, keep each MR's logically related changes in one
-  review-friendly commit. Split only when the changes form distinct, meaningful
-  review units.
+  a reason it exists on its own. No wip or mega-commits.
+- For a stacked MR or PR series, keep related changes in one review-friendly
+  commit. Split only when the changes form distinct, meaningful review units.
 - Prefer under 100 changed lines per commit (soft cap; hard max 150).
-- Logical boundaries always take precedence over the line cap: never split a
-  logical change just to fit, and never bundle unrelated changes together.
-- No wip/mega-commits.
+- The line cap never overrides logical boundaries: do not split a logical change
+  to fit it.
 - Don't create trivial one-line commits; fold them into a related commit
   instead, so each commit earns its existence.
+- In a stacked MR or PR series, put new fixes in the highest one that is not
+  under review. Change a lower one's commit only when the user asks.
 
 ## Code changes
 
 - Optimize code for readability and reviewability by an engineer with no
   context. Prefer the smallest implementation that meets the requirement, and
   keep comments focused on intent.
+- Do not add code comments that respond to a reviewer. Answer the finding in
+  the review thread.
+- For a non-trivial code change, review the plan for overkill, docstrings, and
+  commit message clarity, then present the full plan. Start building only when
+  the user says to build.
 - Prefer focused, representative tests over exhaustive parameter matrices.
+- Before committing a fix to a tool others rely on, show that it does not
+  regress. When there is no CI or AI reviewer, err toward more checking, not
+  less.
+- When a definition or semantic changes, apply it in every place it appears,
+  such as the calculation, the graphs, and the docs, in the same pass.
+- When production access already exists, build and validate against the live
+  path instead of another offline stand-in.
 
-## Push / MR policy
+## Push and MR/PR policy
 
 - Work repos (GitLab): branch name
   `<username>/TICKET-XXXX/kebab-case-description` (or `<username>/kebab-case`
@@ -97,14 +115,17 @@
 - If the user says "just create the branch": create it locally, do not push;
   they'll review locally first.
 - After pushing, report branch name and status, then stop.
+- Do not assign or request reviewers on an MR or PR, and do not ask for a
+  review. The user gets approvals through their own channel.
+- Give each branch a single objective, even when the diff is small, and let
+  the user preview it locally before an MR or PR exists.
 
-## MR descriptions and test verification
+## MR/PR descriptions and test verification
 
-- Omit `#validation` sections from MR descriptions.
-- Use concrete, literal MR titles that name the actual change
-  (`"Add docstring"`, not `"Document"`); keep MR descriptions succinct.
-- When the user defers testing to CI ("let the CI run the tests"), do not run
-  local tests during that iteration; push and let the MR pipeline validate.
+- Omit `#validation` sections from MR/PR descriptions.
+- Use concrete, literal MR/PR titles that name the actual change
+  (`"Add docstring"`, not `"Document"`); keep MR/PR descriptions succinct.
+- Write durations in MR/PR descriptions as hours and minutes, not total minutes.
 
 ## Unattended multi-step work
 
@@ -113,6 +134,8 @@
 - When the user approves continued execution of a multi-step plan, request all
   required permissions upfront before continuing, so the work can proceed
   unattended.
+- Track every background job you start for your own task and check it to
+  completion yourself. Never leave the user to notice that it stopped.
 
 ## Sessions and workspace
 
@@ -121,20 +144,22 @@
 - For multi-session local work, keep a handoff or status document in the
   workspace so a fresh agent session can continue without relying on chat
   history.
-- Create durable ticket worktrees inside the ticket's working folder, not under
-  `~/`.
+- Create durable ticket or issue worktrees inside that ticket's or issue's
+  working folder, or the repository's working folder when there is no issue.
+  Never create them under `~/`.
 - Do not kill or restart tmux or terminal sessions while other work may be
   active. Ask before any action that would stop them.
+- Treat a decision the user settled earlier in the session as settled. Build
+  on it and do not ask again unless new evidence contradicts it or the user
+  raises it again. When they raise it, say that it was settled, so you can
+  unsettle it or continue.
 
-## MR reviews
+## MR and PR reviews
 
-- When an MR has reviewer or AI CI comments, read them and suggest reply text to
-  the user where a reply adds value. NEVER post replies or resolve threads
-  automatically.
-- Not every comment needs a reply. Skip replies when the comment is
-  self-evidently addressed by the code itself - e.g. a single change in the code
-  alters the flagged behavior and the comment links to that changed code. In
-  that case note "no reply needed" (or acknowledge briefly) and move on.
+- When an MR or PR has reviewer or AI CI comments, read them. NEVER post
+  replies or resolve threads automatically. Draft reply text only for findings
+  you will not address in code, in one comment the user can copy, one short
+  bullet per finding. Findings the code addresses get no reply.
 - When the user asks you to address a review, address all findings and nits in
   one pass, not only the major ones.
 
@@ -142,33 +167,66 @@
 
 - Draft outbound comments, messages, and mentions for the user to post. Do not
   post them, tag people, or name individual reviewers without explicit approval.
+- Do not post a comment that narrates your own housekeeping, such as a Jira,
+  GitHub issue, or PR description rewrite, a ticket repurposed for new scope,
+  an amend, or a force-push. The change is its own record.
+- In decision and status comments, do not point out a team's or person's slow
+  or missing reply. State the decision and what it rests on.
+- Post about a live degradation only what the evidence supports. When it is
+  not yet clear what is happening or whether it relates to the problem being
+  resolved, do not post a story that ties them together or gives the event
+  more weight than it has.
+- A handoff request covers local files only. Do not apply drafted wiki, Jira,
+  GitLab, or GitHub edits as part of it.
+- A personal Confluence space, a public GitHub repo, or a gist is not private.
+  When you publish a draft for review, restrict the page or repository, and
+  ask the user to apply the restriction when the tools cannot.
 
-## Ticket hygiene
+## Ticket and issue hygiene
 
-- During an active implementation task, do not propose or create unrelated
-  follow-up tickets; surface them only when asked.
-- Do not create a Jira ticket unless the user explicitly asks for one. Approval
-  to publish a document is not approval to create a ticket.
-- Write Jira tickets in human, outcome-first language. Use a short outcome
-  title, then describe the problem, the intent, and what done looks like. Keep
-  evidence dumps and implementation detail out of the description.
-- Jira text must stand alone, so a reader can get started without opening any
-  other document. Link a shared document for more detail when one exists, but
-  never depend on it, and never reference local files or their sections.
+- Do not create a Jira ticket or a GitHub issue unless the user explicitly asks
+  for one. Approval to publish a document is not approval to create a ticket or
+  issue. During an active implementation task, surface unrelated follow-up work
+  only when asked.
+- Write Jira tickets and GitHub issues in human, outcome-first language. Use a
+  short outcome title, then describe the problem, the intent, and what done
+  looks like. Keep evidence dumps and implementation detail out of the
+  description.
+- Ticket and issue text must stand alone, so a reader can get started without
+  opening any other document. Link a shared document for more detail when one
+  exists, but never depend on it, and never reference local files or their
+  sections.
+- Close a ticket or issue with the outcome in a few words plus the link, for
+  example `runbook published. <url>`. In a Jira closing comment, do not name
+  MRs by id. Leave out anything you found only during the investigation.
+- Do not update, backfill, or reopen a closed ticket or issue unless its
+  acceptance criteria are clearly not met, and verify that first before acting.
+  Put new work in a new ticket or issue.
+- When a ticket or issue comment cites chat threads as evidence, put each
+  thread link inside the bullet whose claim it supports.
 
 ## Rule evolution
 
-- This file is a living document, but never edit it on your own: propose changes
-  via the observation log and `/review-global-rules`, and only apply them after
-  explicit user approval.
+- Never edit this file on your own. It changes in two ways only:
+  - Call-out: the user asks to add a rule to the global `AGENTS.md`, for
+    example "this should be a global rule, add it to AGENTS.md". Draft the
+    wording, check that no existing rule covers it, add it in the same
+    session, and show the user the added text. Do not log it as an
+    observation. If the rule looks project-specific, say so and suggest the
+    project's `AGENTS.md` instead.
+  - Review: collect evidence in the observation log, and apply a rule only
+    after the user approves it in `/review-global-rules`.
+- Only a request that names the global rules or `AGENTS.md` counts as a
+  call-out. Words like "always", "never", or "moving forward" are ordinary
+  observations.
 - Project-specific conventions belong in that project's `AGENTS.md`, not here.
 
 ## Observation log
 
 - Location: `~/.local/state/agent-rules/AGENTS-observations.md` (local state, never
   committed or synced).
-- Record only explicit user instructions or corrections of your behavior. Never
-  record model inference or user acceptance of your output.
+- Record only instructions the user gave or corrections the user made to your
+  behavior. Never record model inference or user acceptance of your output.
 - Record one observation per distinct task, at the end of the task. If the user
   says "note this as an observation", record it immediately.
 - Group related observations beneath a `## Candidate: <pattern>` heading:
@@ -176,20 +234,20 @@
   - status: collecting
   - scope: <where the pattern applies>
   - observations:
-    - date: YYYY-MM-DD | task: <task> | repo: <repo> | confidence:
-      explicit|repeated evidence: "<verbatim instruction or factual correction>"
+    - date: YYYY-MM-DD | task: <task> | repo: <repo>
+      evidence: "<verbatim instruction or correction>"
   ```
 - Candidates the user declines are marked `status: declined` with a `declined:`
   date and reason; the review skips them unless new distinct evidence emerges.
-- `explicit` is an always/never-style directive. `repeated` is a recurring
-  instruction or correction. `/review-global-rules` proposes explicit directives
-  with 1-2 observations and repeated patterns with at least 3 independent
-  observations.
+- `/review-global-rules` proposes a candidate once it has at least 3
+  independent observations, and lists candidates with exactly 2 as
+  near-misses. It does not propose candidates with 1 observation.
+- Older entries may carry a `confidence` field. Ignore it, every
+  observation counts the same.
+- The review flags observations older than 6 months as `[stale]`. Stale
+  entries still count and the user decides their relevance.
 - An observation is independent only when it comes from a distinct task. Do not
   count multiple instructions from one task more than once.
-- The review command shows 2-observation near-misses and flags observations
-  older than 6 months as `[stale]`; stale entries still count and the user
-  decides their relevance.
 - When a candidate reaches its threshold, mention it in the closing summary and
   suggest `/review-global-rules` when convenient. Never interrupt work.
 - On approval, add the rule here and mark its supporting observations
