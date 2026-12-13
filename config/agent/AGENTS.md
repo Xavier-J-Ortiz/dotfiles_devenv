@@ -46,11 +46,10 @@
 - In any prose you draft or edit, use periods or commas instead of em dashes or
   semicolons to separate phrases or sentences. Dashes in other roles are fine.
   Do not sweep existing text outside your edits unless asked.
-- Open a commit message body or MR/PR description with why the change is needed,
-  then explain the approach and what changed.
-- Write commit messages, MR or PR titles, and descriptions for the widest
-  engineering audience. State why the change is needed and what it does in
-  plain words, so a reviewer with no session context can follow it.
+- Write commit messages, MR/PR titles, and descriptions for the widest
+  engineering audience: open the body with why the change is needed, then
+  explain the approach and what changed, in plain words, so a reviewer with no
+  session context can follow it.
 - Explain a method, chart, or proposal with a real example and plain words
   before proposing it, and define each field, threshold, and label you use.
 - When a document links to code, link to the specific line or line range that
@@ -62,15 +61,14 @@
 
 ## Commit organization
 
-- One logical change per commit; each commit self-contained and standalone, with
-  a reason it exists on its own. No wip or mega-commits.
+- One logical change per commit. Each commit is self-contained and standalone,
+  with a reason it exists on its own. No wip or mega-commits, and no trivial
+  one-line commits: fold those into a related commit.
 - For a stacked MR or PR series, keep related changes in one review-friendly
   commit. Split only when the changes form distinct, meaningful review units.
 - Prefer under 100 changed lines per commit (soft cap; hard max 150).
 - The line cap never overrides logical boundaries: do not split a logical change
   to fit it.
-- Don't create trivial one-line commits; fold them into a related commit
-  instead, so each commit earns its existence.
 - In a stacked MR or PR series, put new fixes in the highest one that is not
   under review. Change a lower one's commit only when the user asks.
 
@@ -111,7 +109,7 @@
   once every condition holds; if any condition fails, stop and report instead of
   creating.
 - Never push to main/master/default branches, unless the repository's own
-  `AGENTS.md` documents a different push policy. The repository's policy wins.
+  `AGENTS.md` documents a different push policy.
 - If the user says "just create the branch": create it locally, do not push;
   they'll review locally first.
 - After pushing, report branch name and status, then stop.
