@@ -1,0 +1,32 @@
+[general]
+live_config_reload = true
+
+[font]
+size = 11.0
+
+[font.normal]
+family = "Mononoki Nerd Font Mono"
+style = "Regular"
+
+# Alacritty speaks the Kitty keyboard protocol, but tmux asks the outer
+# terminal for xterm modifyOtherKeys, which Alacritty does not implement.
+# Send CSI-u directly so tmux can distinguish modified Enter keys.
+# Scope to the alternate screen (tmux and fullscreen TUIs) so the shell keeps
+# normal Enter behavior.
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Control"
+mode = "Alt"
+chars = "\u001b[13;5u"
+
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Shift"
+mode = "Alt"
+chars = "\u001b[13;2u"
+
+[[keyboard.bindings]]
+key = "Enter"
+mods = "Alt"
+mode = "Alt"
+chars = "\u001b[13;3u"
