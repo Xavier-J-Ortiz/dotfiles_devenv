@@ -31,7 +31,7 @@ The script is safe to re-run. On each run it:
 | --------------- | --------------------------------------------------------------------------------- |
 | Shell           | Bash + [Starship](https://starship.rs) prompt                                     |
 | Terminals       | Alacritty, Ghostty, WezTerm (all use Mononoki Nerd Font 11pt)                     |
-| Multiplexer     | tmux with tmux-powerkit (github-dark theme, weather/datetime/battery/cpu/mem/git) |
+| Multiplexer     | tmux with tmux-powerkit (github-dark theme, datetime/battery/cpu/mem/git)         |
 | Editor          | Neovim (lazy.nvim, Mason-managed LSP/lint/format toolchain)                       |
 | Fallback editor | Vim with vim-plug                                                                 |
 | LSPs            | gopls, ruff, basedpyright, bash-language-server, lua_ls, marksman                 |
