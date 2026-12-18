@@ -38,7 +38,7 @@ The script is safe to re-run. On each run it:
 | Linters         | golangci-lint, ruff, luacheck, vale, shellcheck, codespell, markdownlint-cli2     |
 | Formatters      | gofumpt, goimports, stylua, shfmt, prettier                                       |
 | Prose linting   | Vale (write-good ruleset + shared Neovim spell vocabulary)                        |
-| AI              | opencode.nvim, OpenCode and Pi global rules, and `/review-global-rules`            |
+| AI              | opencode.nvim, OpenCode and Pi global rules, and `/review-global-rules`           |
 
 ## OpenCode and Pi rules
 

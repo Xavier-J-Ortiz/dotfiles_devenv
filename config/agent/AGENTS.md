@@ -102,8 +102,8 @@
   personal repos, and only add it on GitHub when there is a critical mass of
   contributors (shared/team repos).
 - Push the branch first, once it has at least one commit with a diff:
-  `git push -u origin <branch>`. Do not push an empty branch for review. Do NOT
-  create the GitLab MR / GitHub PR unless explicitly asked.
+  `git push -u origin <branch>`. Do NOT create the GitLab MR / GitHub PR
+  unless explicitly asked.
 - Conditional authorization: when the user authorizes MR/PR creation on stated
   conditions (e.g. "create it if you're highly confident"), act autonomously
   once every condition holds; if any condition fails, stop and report instead of
@@ -157,7 +157,7 @@
 - When an MR or PR has reviewer or AI CI comments, read them. NEVER post
   replies or resolve threads automatically. Draft reply text only for findings
   you will not address in code, in one comment the user can copy, one short
-  bullet per finding. Findings the code addresses get no reply.
+  bullet per finding.
 - When the user asks you to address a review, address all findings and nits in
   one pass, not only the major ones.
 
@@ -210,14 +210,14 @@
     example "this should be a global rule, add it to AGENTS.md". Draft the
     wording, check that no existing rule covers it, add it in the same
     session, and show the user the added text. Do not log it as an
-    observation. If the rule looks project-specific, say so and suggest the
-    project's `AGENTS.md` instead.
+    observation.
   - Review: collect evidence in the observation log, and apply a rule only
     after the user approves it in `/review-global-rules`.
 - Only a request that names the global rules or `AGENTS.md` counts as a
   call-out. Words like "always", "never", or "moving forward" are ordinary
   observations.
 - Project-specific conventions belong in that project's `AGENTS.md`, not here.
+  If a call-out looks project-specific, say so and suggest that file.
 
 ## Observation log
 
@@ -239,7 +239,7 @@
   date and reason; the review skips them unless new distinct evidence emerges.
 - `/review-global-rules` proposes a candidate once it has at least 3
   independent observations, and lists candidates with exactly 2 as
-  near-misses. It does not propose candidates with 1 observation.
+  near-misses.
 - Older entries may carry a `confidence` field. Ignore it, every
   observation counts the same.
 - The review flags observations older than 6 months as `[stale]`. Stale
