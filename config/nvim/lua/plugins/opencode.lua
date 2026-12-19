@@ -1,5 +1,6 @@
 return {
 	"nickjvandyke/opencode.nvim",
+	enabled = false,
 	branch = "main", -- Temporary: restore version = "*" once stable supports OpenCode v2.
 	config = function()
 		local opencode_cmd = "opencode"
