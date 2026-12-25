@@ -207,6 +207,10 @@ link "$REPO_DIR/config/opencode/command/review-global-rules.md" \
 link "$REPO_DIR/config/pi/prompts/review-global-rules.md" \
     "$PI_AGENT_DIR/prompts/review-global-rules.md"
 
+# Global pi-landstrip policy shared across machines.
+link "$REPO_DIR/config/pi/sandbox.json" \
+    "$PI_AGENT_DIR/sandbox.json"
+
 # Vale ↔ Neovim shared spell vocabulary.
 # The spell file is gitignored (per-machine vocab); create it if absent so
 # the symlink is never dangling on a fresh clone.

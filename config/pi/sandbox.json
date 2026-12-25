@@ -1,0 +1,28 @@
+{
+  "filesystem": {
+    "denyReadAlways": [
+      "~/.aws",
+      "~/.config/gh",
+      "~/.kube",
+      "~/.docker/config.json",
+      "~/.config/gcloud",
+      "~/.npmrc",
+      "~/.netrc",
+      "~/.git-credentials",
+      "~/.pi/agent/auth.json",
+      "~/.pi/agent/mcp-auth.json",
+      "~/code/tacacs"
+    ],
+    "denyWriteAlways": [
+      "~/.ssh",
+      "~/.aws",
+      "~/.config/gh",
+      "~/.kube",
+      "~/.docker/config.json",
+      "~/.config/gcloud",
+      "~/.npmrc",
+      "~/.pi/agent/auth.json",
+      "~/.pi/agent/mcp-auth.json"
+    ]
+  }
+}

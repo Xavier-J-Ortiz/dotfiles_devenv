@@ -19,7 +19,7 @@ return {
 			"prettier", -- markdown
 			-- LSPs
 			"gopls", -- golang
-			"lua_ls", -- lua
+			"lua-language-server", -- lua
 			"bash-language-server", -- bash
 			"marksman", -- markdown
 			"basedpyright", -- python typechecker
